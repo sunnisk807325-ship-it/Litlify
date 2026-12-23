@@ -60,6 +60,7 @@
       top: 0;
       z-index: 60;
       width: 100%;
+      background: rgba(18, 4, 22, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       padding: 12px 14px 10px;
@@ -102,15 +103,21 @@
     }
 
     .brand-bag {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 9px;
       background: linear-gradient(135deg, #ff2e88, #ff6fb5);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      overflow: hidden;
       box-shadow: 0 3px 12px rgba(255, 46, 136, 0.45);
+    }
+    .brand-bag img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -132,7 +139,8 @@
       padding: 0 4px;
     }
 
-    .search-wrap { max-width: 960px; margin: 10px auto 0; position: relative; }
+    /* होम स्क्रीन का सर्च बार */
+    .search-wrap { max-width: 960px; margin: 10px auto 0; position: relative; cursor: pointer; }
     .search-wrap input {
       width: 100%;
       padding: 10px 16px 10px 40px;
@@ -142,6 +150,7 @@
       color: #fff;
       outline: none;
       font-size: 0.9rem;
+      cursor: pointer;
     }
     .search-wrap input::placeholder { color: var(--muted); }
     .search-icon {
@@ -151,7 +160,90 @@
       transform: translateY(-50%);
       opacity: 0.8;
       font-size: 0.95rem;
+      pointer-events: none;
     }
+
+    /* ========== DEDICATED FULL-SCREEN SEARCH VIEW ========== */
+    #searchView {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      padding: 10px 14px 92px;
+      min-height: 100vh;
+    }
+    .search-page-header {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      background: rgba(18, 4, 22, 0.96);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0 12px;
+      border-bottom: 1px solid rgba(255, 175, 220, 0.14);
+      margin-bottom: 14px;
+    }
+    .search-page-input-box {
+      position: relative;
+      flex: 1;
+    }
+    .search-page-input-box input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--pink);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-go-btn {
+      background: linear-gradient(90deg, #ff2e88, #ff5aa3);
+      border: none;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .q-tag {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: #f6e7f7;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-tag:active, .q-tag:hover { background: var(--pink); border-color: var(--pink); }
 
     /* ========== LOADING SPINNER ========== */
     .loader-wrap {
@@ -385,7 +477,7 @@
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 7px 8px;
+      padding: 8px 10px;
       border-radius: 999px;
       box-shadow: 0 3px 12px rgba(255, 46, 136, 0.35);
       white-space: nowrap;
@@ -509,7 +601,7 @@
     .review-item { border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 8px 0 4px; }
     .review-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 2px; }
 
-    /* ========== STICKY ACTION BAR (सिर्फ़ डिटेल सेक्शन तक चिपकेगा) ========== */
+    /* ========== STICKY ACTION BAR ========== */
     .product-action-bar {
       position: sticky;
       bottom: 0;
@@ -550,6 +642,54 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* ========== FULLSCREEN CART & WISHLIST VIEWS ========== */
+    #cartView, #wishView {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+      padding: 14px 14px 96px;
+      min-height: 80vh;
+    }
+    .full-page-card {
+      display: flex;
+      gap: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+      backdrop-filter: blur(14px);
+    }
+    .full-page-card img {
+      width: 82px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #1f0a24;
+    }
+    .full-page-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .full-page-title { font-size: 0.92rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    .full-page-meta { font-size: 0.85rem; color: var(--pink-light); font-weight: 700; }
+    .full-page-buy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      background: linear-gradient(90deg, #ff2e88, #ff5aa3);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: 6px;
+      box-shadow: 0 4px 14px rgba(255, 46, 136, 0.35);
     }
 
     /* ========== FULLSCREEN IMAGE ZOOM MODAL ========== */
@@ -651,15 +791,11 @@
     .nav-item .ico { font-size: 1.15rem; }
     .nav-item.active { color: var(--pink-light); }
 
-    /* ========== DRAWERS (MENU / CART / WISHLIST) ========== */
+    /* ========== SIDE MENU DRAWER ========== */
     .overlay { position: fixed; inset: 0; background: rgba(10, 2, 14, 0.78); backdrop-filter: blur(10px); display: none; z-index: 120; }
     .overlay.open { display: flex; }
-    .overlay.right { justify-content: flex-end; }
     .panel-box { width: 280px; max-width: 86%; height: 100%; background: #1a0620; border-right: 1px solid var(--border); padding: 18px; overflow-y: auto; }
-    .overlay.right .panel-box { border-right: none; border-left: 1px solid var(--border); width: 340px; }
     .panel-box .menu-btn { width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; background: var(--glass); border: 1px solid transparent; color: #fff; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
-    .list-item { display: flex; gap: 10px; background: var(--glass); border: 1px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 10px; align-items: center; }
-    .list-item img { width: 54px; height: 66px; object-fit: cover; border-radius: 8px; cursor: pointer; }
 
     /* ========== TOAST ========== */
     .toast {
@@ -692,24 +828,24 @@
     </div>
   </div>
 
-  <!-- हेडर -->
-  <header>
+  <!-- मुख्य हेडर -->
+  <header id="mainHeader">
     <div class="top-bar">
       <button class="icon-btn" id="leftBtn" onclick="handleLeftBtn()">☰</button>
       <div class="brand" onclick="goHome()">
-        <span class="brand-bag"> <img src="https://i.ibb.co/chVBL4gf/1000122148.png" style="height: 30px;">.</span>
+        <span class="brand-bag"><img src="https://i.ibb.co/chVBL4gf/1000122148.png" alt="Litlyfy Logo"></span>
         <span>Litlyfy</span>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="openPanel('cartPanel')" title="Cart">
+        <button class="icon-btn" onclick="openCartScreen()" title="Cart">
           🛒<span class="badge" id="cartCount">0</span>
         </button>
         <button class="icon-btn" onclick="openProfile()" title="Profile">👤</button>
       </div>
     </div>
-    <div class="search-wrap" id="searchWrap">
+    <div class="search-wrap" id="searchWrap" onclick="openSearchScreen()">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search T-shirts, shirts, jeans, shoes, mobiles..." />
+      <input type="text" id="homeSearchTrigger" readonly placeholder="Search T-shirts, shirts, jeans, shoes, mobiles..." />
     </div>
   </header>
 
@@ -749,6 +885,41 @@
     </div>
     <div class="grid-2" id="productGrid"></div>
   </main>
+
+  <!-- ========== DEDICATED FULL-SCREEN SEARCH PAGE (शुरू में खाली रहेगा) ========== -->
+  <section id="searchView">
+    <div class="search-page-header">
+      <button class="icon-btn" onclick="history.back()" title="Back">←</button>
+      <div class="search-page-input-box">
+        <input type="text" id="searchInput" placeholder="Search shirts, t-shirts, jeans, watch..." autocomplete="off" />
+        <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">✕</button>
+      </div>
+      <button class="search-go-btn" onclick="triggerSearchSubmit()">Search</button>
+    </div>
+
+    <div class="sec-head" style="margin-top:2px; margin-bottom:8px;">
+      <h2 style="font-size:0.95rem; color:var(--muted);">Popular Categories</h2>
+    </div>
+    <div class="quick-tags" id="quickTags">
+      <span class="q-tag" onclick="applyQuickSearch('T-Shirt')">👕 T-Shirt</span>
+      <span class="q-tag" onclick="applyQuickSearch('Shirt')">👔 Shirt</span>
+      <span class="q-tag" onclick="applyQuickSearch('Jeans')">👖 Jeans</span>
+      <span class="q-tag" onclick="applyQuickSearch('Shoes')">👟 Shoes</span>
+      <span class="q-tag" onclick="applyQuickSearch('Watch')">⌚ Watch</span>
+      <span class="q-tag" onclick="applyQuickSearch('Hoodie')">🧥 Hoodie</span>
+      <span class="q-tag" onclick="applyQuickSearch('Mobiles')">📱 Mobiles</span>
+      <span class="q-tag" onclick="applyQuickSearch('Earbuds')">🎧 Earbuds</span>
+    </div>
+
+    <!-- रिजल्ट्स तभी दिखेंगे जब यूजर Enter दबाएगा, Search बटन दबाएगा, या किसी टैग पर क्लिक करेगा -->
+    <div id="searchResultsSection" style="display:none;">
+      <div class="sec-head" style="margin-top:4px;">
+        <h2 id="searchResultTitle">Results</h2>
+        <span id="searchResultCount"></span>
+      </div>
+      <div class="grid-2" id="searchResultGrid"></div>
+    </div>
+  </section>
 
   <!-- ========== PRODUCT DETAIL SCREEN ========== -->
   <section id="productView">
@@ -802,7 +973,6 @@
         <div id="dReviews"></div>
       </div>
 
-      <!-- Sticky Bar: Similar Products शुरू होते ही ऊपर चला जाएगा -->
       <div class="product-action-bar" id="productActionBar">
         <div class="action-grid">
           <button class="add-cart-btn" id="dAddCartBtn" onclick="addCurrentToCart()">+ Add to Cart</button>
@@ -817,6 +987,24 @@
       <h2>Similar Products</h2>
     </div>
     <div class="grid-2" id="similarGrid"></div>
+  </section>
+
+  <!-- ========== FULLSCREEN CART SCREEN ========== -->
+  <section id="cartView">
+    <div class="sec-head">
+      <h2>🛒 Your Cart</h2>
+      <span onclick="goHome(true)">Continue Shopping</span>
+    </div>
+    <div id="cartItems"></div>
+  </section>
+
+  <!-- ========== FULLSCREEN WISHLIST SCREEN ========== -->
+  <section id="wishView">
+    <div class="sec-head">
+      <h2>♥ Your Wishlist</h2>
+      <span onclick="goHome(true)">Explore More</span>
+    </div>
+    <div id="wishItems"></div>
   </section>
 
   <!-- ========== FULLSCREEN IMAGE ZOOM VIEWER ========== -->
@@ -845,11 +1033,11 @@
       <button class="card-buy-btn" style="border:none; cursor:pointer; width:100%; padding:10px;" onclick="saveProfile()">Save Profile</button>
 
       <div class="profile-stats">
-        <div class="stat-box" onclick="openPanel('wishPanel')">
+        <div class="stat-box" onclick="openWishScreen()">
           <strong id="statWish">0</strong>
           <span>Wishlist Items</span>
         </div>
-        <div class="stat-box" onclick="openPanel('cartPanel')">
+        <div class="stat-box" onclick="openCartScreen()">
           <strong id="statCart">0</strong>
           <span>Cart Items</span>
         </div>
@@ -861,40 +1049,18 @@
     </div>
   </section>
 
-  <!-- CART PANEL -->
-  <div class="overlay right" id="cartPanel" onclick="closePanel('cartPanel')">
-    <div class="panel-box" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:#ff69b4;">Your Cart</h3>
-        <button class="icon-btn" onclick="closePanel('cartPanel')">✕</button>
-      </div>
-      <div id="cartItems"></div>
-    </div>
-  </div>
-
-  <!-- WISHLIST PANEL -->
-  <div class="overlay right" id="wishPanel" onclick="closePanel('wishPanel')">
-    <div class="panel-box" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:#ff69b4;">Your Wishlist</h3>
-        <button class="icon-btn" onclick="closePanel('wishPanel')">✕</button>
-      </div>
-      <div id="wishItems"></div>
-    </div>
-  </div>
-
   <!-- फिक्स BOTTOM NAVIGATION -->
   <nav class="bottom-nav" id="bottomNav">
-    <button class="nav-item active" data-nav="home" onclick="setActiveNav('home'); goHome(); selectCategory('All');">
+    <button class="nav-item active" data-nav="home" onclick="setActiveNav('home'); goHome(true); selectCategory('All');">
       <span class="ico">🏠</span><span>Home</span>
     </button>
     <button class="nav-item" data-nav="categories" onclick="setActiveNav('categories'); toggleDrawer();">
       <span class="ico">⊞</span><span>Categories</span>
     </button>
-    <button class="nav-item" data-nav="wishlist" onclick="setActiveNav('wishlist'); openPanel('wishPanel');">
+    <button class="nav-item" data-nav="wishlist" onclick="setActiveNav('wishlist'); openWishScreen();">
       <span class="ico">♡</span><span>Wishlist</span>
     </button>
-    <button class="nav-item" data-nav="deals" onclick="setActiveNav('deals'); goHome(); document.getElementById('productGrid').scrollIntoView({behavior:'smooth'});">
+    <button class="nav-item" data-nav="deals" onclick="setActiveNav('deals'); goHome(true); document.getElementById('productGrid').scrollIntoView({behavior:'smooth'});">
       <span class="ico">🎁</span><span>Deals</span>
     </button>
     <button class="nav-item" data-nav="profile" onclick="setActiveNav('profile'); openProfile();">
@@ -908,7 +1074,6 @@
     const JSON_URL = 'https://raw.githubusercontent.com/sunnisk807325-ship-it/skcinebuzz/main/store.json?t=' + Date.now();
     const FALLBACK_IMG = 'https://via.placeholder.com/400x500/2b102f/ffb3d9?text=Litlyfy';
 
-    // SEO और बेहतर नेविगेशन के लिए प्री-लोडेड सभी कैटेगरी
     const DEFAULT_CATEGORIES = [
       { name: 'T-Shirts', icon: '👕' },
       { name: 'Shirts', icon: '👔' },
@@ -960,12 +1125,16 @@
     }
 
     function toggleDrawer() { document.getElementById('drawer').classList.toggle('open'); }
-    function closePanel(id) { document.getElementById(id).classList.remove('open'); }
+
+    function hideAllViews() {
+      ['homeView', 'searchView', 'productView', 'profileView', 'cartView', 'wishView'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+      });
+    }
 
     function handleLeftBtn() {
-      const pOpen = document.getElementById('productView').style.display === 'block';
-      const prOpen = document.getElementById('profileView').style.display === 'block';
-      if (pOpen || prOpen) history.back();
+      const homeOpen = document.getElementById('homeView').style.display !== 'none';
+      if (!homeOpen) history.back();
       else toggleDrawer();
     }
 
@@ -986,6 +1155,46 @@
       const o = parseInt(String(oldStr || '').replace(/[^\d]/g, ''), 10);
       if (p && o && o > p) return Math.round(((o - p) / o) * 100) + '% OFF';
       return 'HOT';
+    }
+
+    /* ========== SMART FUZZY SEARCH HELPERS ========== */
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function isSubsequenceOrClose(queryWord, targetWord) {
+      if (!queryWord || !targetWord) return false;
+      if (targetWord.includes(queryWord) || queryWord.includes(targetWord)) return true;
+
+      if (queryWord.length >= 4 && Math.abs(queryWord.length - targetWord.length) <= 2) {
+        let diff = 0;
+        const minLen = Math.min(queryWord.length, targetWord.length);
+        for (let i = 0; i < minLen; i++) {
+          if (queryWord[i] !== targetWord[i]) diff++;
+        }
+        diff += Math.abs(queryWord.length - targetWord.length);
+        if (diff <= 1) return true;
+      }
+      return false;
+    }
+
+    function matchProductQuery(p, rawQuery) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      if (!q) return false;
+
+      const normQ = normalizeText(q);
+      const fullText = `${p.title || ''} ${p.category || ''} ${p.description || ''} ${detectStore(p)}`.toLowerCase();
+      const normFull = normalizeText(fullText);
+
+      if (fullText.includes(q) || normFull.includes(normQ)) return true;
+
+      const qWords = q.split(/\s+/).filter(Boolean).map(normalizeText);
+      const tWords = fullText.split(/[^a-z0-9]+/).filter(Boolean);
+
+      return qWords.every(qw => {
+        if (normFull.includes(qw)) return true;
+        return tWords.some(tw => isSubsequenceOrClose(qw, tw));
+      });
     }
 
     function renderSlider(banners, wrapId, trackId, dotsId, tagText, isHighPriority) {
@@ -1050,13 +1259,11 @@
     }
 
     async function loadData() {
-      // 1. तेज़ लोडिंग के लिए पहले localStorage कैश से तुरंत दिखाएँ
       const cached = localStorage.getItem('litlyfy_cache');
       if (cached) {
         try { applyData(JSON.parse(cached)); } catch (e) {}
       }
 
-      // 2. फिर बैकग्राउंड में लाइव GitHub store.json से ताज़ा डेटा लाएँ
       try {
         const res = await fetch(JSON_URL);
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1082,7 +1289,6 @@
       const map = {};
       allProducts.forEach(p => { if (p.category && !map[p.category]) map[p.category] = p.image; });
 
-      // डिफ़ॉल्ट कैटेगरी + JSON में मौजूद कोई भी नई कैटेगरी
       const catNames = new Set(DEFAULT_CATEGORIES.map(c => c.name));
       Object.keys(map).forEach(k => catNames.add(k));
 
@@ -1186,14 +1392,67 @@
     }
 
     function renderProducts() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
       const list = allProducts.filter(p =>
-        (currentCategory === 'All' || (p.category || '').toLowerCase() === currentCategory.toLowerCase()) &&
-        ((p.title || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q))
+        currentCategory === 'All' || (p.category || '').toLowerCase() === currentCategory.toLowerCase()
       );
       document.getElementById('productGrid').innerHTML = list.length
         ? list.map(cardHTML).join('')
         : '<p style="color:#cbb7ce; grid-column:1/-1; text-align:center; padding:20px;">Is category me abhi koi product nahi hai.</p>';
+    }
+
+    /* ========== DEDICATED SEARCH SCREEN FUNCTIONS (शुरू में खाली रहेगा) ========== */
+    function openSearchScreen(pushState = true) {
+      if (pushState) history.pushState({ view: 'search' }, '', window.location.pathname);
+      hideAllViews();
+      document.getElementById('mainHeader').style.display = 'none';
+      document.getElementById('searchView').style.display = 'block';
+      document.getElementById('bottomNav').style.display = 'none';
+
+      const input = document.getElementById('searchInput');
+      if (!input.value.trim()) {
+        document.getElementById('searchResultsSection').style.display = 'none';
+        document.getElementById('searchResultGrid').innerHTML = '';
+        document.getElementById('searchClearBtn').style.display = 'none';
+      }
+      setTimeout(() => input.focus(), 100);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('searchClearBtn').style.display = 'none';
+      document.getElementById('searchResultsSection').style.display = 'none';
+      document.getElementById('searchResultGrid').innerHTML = '';
+      input.focus();
+    }
+
+    function applyQuickSearch(term) {
+      const input = document.getElementById('searchInput');
+      input.value = term;
+      triggerSearchSubmit();
+    }
+
+    function triggerSearchSubmit() {
+      const input = document.getElementById('searchInput');
+      const q = input.value.trim();
+      document.getElementById('searchClearBtn').style.display = q.length > 0 ? 'flex' : 'none';
+
+      if (!q) {
+        document.getElementById('searchResultsSection').style.display = 'none';
+        document.getElementById('searchResultGrid').innerHTML = '';
+        return;
+      }
+
+      const list = allProducts.filter(p => matchProductQuery(p, q));
+      document.getElementById('searchResultsSection').style.display = 'block';
+      document.getElementById('searchResultTitle').innerText = `Results for "${q}"`;
+      document.getElementById('searchResultCount').innerText = `${list.length} items`;
+
+      document.getElementById('searchResultGrid').innerHTML = list.length
+        ? list.map(cardHTML).join('')
+        : '<p style="color:#cbb7ce; grid-column:1/-1; text-align:center; padding:28px 10px;">Koi matching product nahi mila. Koi aur shabd try karein.</p>';
+      input.blur();
     }
 
     function openProduct(id, pushState = true) {
@@ -1203,8 +1462,8 @@
 
       if (pushState) history.pushState({ view: 'product', id: p.id }, '', `?id=${p.id}`);
 
-      document.getElementById('homeView').style.display = 'none';
-      document.getElementById('profileView').style.display = 'none';
+      hideAllViews();
+      document.getElementById('mainHeader').style.display = 'block';
       document.getElementById('searchWrap').style.display = 'none';
       document.getElementById('productView').style.display = 'block';
       document.getElementById('leftBtn').innerText = '←';
@@ -1303,7 +1562,6 @@
       document.getElementById('zoomLevelText').innerText = Math.round(currentZoom * 100) + '%';
     }
 
-    // Touch swipe for product gallery
     let touchStartX = 0;
     const swipeBox = document.getElementById('mainImgSwipe');
     swipeBox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
@@ -1326,8 +1584,8 @@
     }
 
     function goHome(pushState = false) {
-      document.getElementById('productView').style.display = 'none';
-      document.getElementById('profileView').style.display = 'none';
+      hideAllViews();
+      document.getElementById('mainHeader').style.display = 'block';
       document.getElementById('homeView').style.display = 'block';
       document.getElementById('searchWrap').style.display = 'block';
       document.getElementById('bottomNav').style.display = 'flex';
@@ -1338,14 +1596,40 @@
 
     function openProfile(pushState = true) {
       if (pushState) history.pushState({ view: 'profile' }, '', window.location.pathname);
-      document.getElementById('homeView').style.display = 'none';
-      document.getElementById('productView').style.display = 'none';
+      hideAllViews();
+      document.getElementById('mainHeader').style.display = 'block';
       document.getElementById('searchWrap').style.display = 'none';
       document.getElementById('profileView').style.display = 'block';
       document.getElementById('bottomNav').style.display = 'flex';
       document.getElementById('leftBtn').innerText = '←';
       setActiveNav('profile');
       loadProfile();
+    }
+
+    /* ========== FULLSCREEN CART & WISHLIST ========== */
+    function openCartScreen(pushState = true) {
+      if (pushState) history.pushState({ view: 'cart' }, '', window.location.pathname);
+      hideAllViews();
+      document.getElementById('mainHeader').style.display = 'block';
+      document.getElementById('searchWrap').style.display = 'none';
+      document.getElementById('cartView').style.display = 'block';
+      document.getElementById('bottomNav').style.display = 'flex';
+      document.getElementById('leftBtn').innerText = '←';
+      renderCart();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openWishScreen(pushState = true) {
+      if (pushState) history.pushState({ view: 'wish' }, '', window.location.pathname);
+      hideAllViews();
+      document.getElementById('mainHeader').style.display = 'block';
+      document.getElementById('searchWrap').style.display = 'none';
+      document.getElementById('wishView').style.display = 'block';
+      document.getElementById('bottomNav').style.display = 'flex';
+      document.getElementById('leftBtn').innerText = '←';
+      setActiveNav('wishlist');
+      renderWishlist();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function loadProfile() {
@@ -1377,51 +1661,68 @@
       showToast('Profile saved');
     }
 
-    function openPanel(id) {
-      if (id === 'cartPanel') renderCart();
-      if (id === 'wishPanel') renderWishlist();
-      document.getElementById(id).classList.add('open');
-    }
-
     function renderCart() {
       document.getElementById('cartItems').innerHTML = cartList.length
         ? cartList.map((item, idx) => `
-            <div class="list-item">
-              <img src="${item.image}" onerror="this.src='${FALLBACK_IMG}'" loading="lazy" onclick="closePanel('cartPanel'); openProduct(${item.id});" />
-              <div style="flex:1; font-size:0.82rem;">
-                <div style="font-weight:700;">${item.title}</div>
-                <div style="color:#ff69b4; font-weight:700;">${item.price} · Size: ${item.selectedSize || 'M'}</div>
-                <a href="${item.link}" target="_blank" style="color:#fff; font-size:0.75rem;">Buy on ${detectStore(item)} →</a>
+            <div class="full-page-card">
+              <img src="${item.image}" onerror="this.src='${FALLBACK_IMG}'" loading="lazy" onclick="openProduct(${item.id});" />
+              <div class="full-page-info">
+                <div class="full-page-title" onclick="openProduct(${item.id});">${item.title}</div>
+                <div class="full-page-meta">${item.price} · Size: ${item.selectedSize || 'M'}</div>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="full-page-buy-btn">
+                  🛒 Buy on ${detectStore(item)} ↗
+                </a>
               </div>
-              <button class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;" onclick="removeFromCart(${idx})">✕</button>
+              <button class="icon-btn" style="width:32px;height:32px;font-size:0.85rem;" onclick="removeFromCart(${idx})">✕</button>
             </div>
           `).join('')
-        : '<p style="color:#cbb7ce; font-size:0.88rem;">Cart khali hai.</p>';
+        : '<p style="color:#cbb7ce; font-size:0.92rem; text-align:center; padding:30px 10px;">Aapka cart abhi khali hai.</p>';
     }
 
     function renderWishlist() {
       document.getElementById('wishItems').innerHTML = wishList.length
         ? wishList.map(item => `
-            <div class="list-item">
-              <img src="${item.image}" onerror="this.src='${FALLBACK_IMG}'" loading="lazy" onclick="closePanel('wishPanel'); openProduct(${item.id});" />
-              <div style="flex:1; font-size:0.82rem;">
-                <div style="font-weight:700;">${item.title}</div>
-                <div style="color:#ff69b4; font-weight:700;">${item.price}</div>
-                <a href="${item.link}" target="_blank" style="color:#fff; font-size:0.75rem;">Buy on ${detectStore(item)} →</a>
+            <div class="full-page-card">
+              <img src="${item.image}" onerror="this.src='${FALLBACK_IMG}'" loading="lazy" onclick="openProduct(${item.id});" />
+              <div class="full-page-info">
+                <div class="full-page-title" onclick="openProduct(${item.id});">${item.title}</div>
+                <div class="full-page-meta">${item.price}</div>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="full-page-buy-btn">
+                  🛒 Buy on ${detectStore(item)} ↗
+                </a>
               </div>
-              <button class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;" onclick="removeFromWish(${item.id})">✕</button>
+              <button class="icon-btn" style="width:32px;height:32px;font-size:0.85rem;" onclick="removeFromWish(${item.id})">✕</button>
             </div>
           `).join('')
-        : '<p style="color:#cbb7ce; font-size:0.88rem;">Wishlist khali hai.</p>';
+        : '<p style="color:#cbb7ce; font-size:0.92rem; text-align:center; padding:30px 10px;">Wishlist abhi khali hai.</p>';
     }
 
     window.addEventListener('popstate', e => {
       if (e.state && e.state.view === 'product') openProduct(e.state.id, false);
+      else if (e.state && e.state.view === 'search') openSearchScreen(false);
+      else if (e.state && e.state.view === 'cart') openCartScreen(false);
+      else if (e.state && e.state.view === 'wish') openWishScreen(false);
       else if (e.state && e.state.view === 'profile') openProfile(false);
       else goHome(false);
     });
 
-    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    // टाइप करते ही केवल clear (✕) बटन दिखाएं, लिस्ट Enter दबाने या Search बटन/टैग पर क्लिक करने पर ही खुलेगी
+    document.getElementById('searchInput').addEventListener('input', e => {
+      const val = e.target.value;
+      document.getElementById('searchClearBtn').style.display = val.length > 0 ? 'flex' : 'none';
+      if (!val.trim()) {
+        document.getElementById('searchResultsSection').style.display = 'none';
+        document.getElementById('searchResultGrid').innerHTML = '';
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerSearchSubmit();
+      }
+    });
+
     loadData();
   </script>
 </body>
