@@ -275,15 +275,16 @@
       overflow-x: hidden;
     }
 
-    /* ========== BANNER SLIDERS ========== */
+    /* ========== BANNER SLIDERS (IMPROVED SHAPE) ========== */
     .slider-wrap {
       position: relative;
       width: 100%;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid rgba(255, 105, 180, 0.35);
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      background: #1a0620;
     }
     .slider-track { display: flex; width: 100%; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); }
     .slide {
@@ -292,31 +293,32 @@
       flex-shrink: 0;
       position: relative;
       aspect-ratio: 16 / 9;
-      max-height: 220px;
+      min-height: 155px;
+      max-height: 210px;
       display: block;
       text-decoration: none;
       color: #fff;
     }
-    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .slide-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(30, 5, 38, 0.92) 0%, rgba(45, 8, 52, 0.55) 55%, transparent 100%);
-      padding: 18px;
+      background: linear-gradient(90deg, rgba(22, 4, 28, 0.94) 0%, rgba(36, 7, 44, 0.68) 52%, rgba(0,0,0,0.12) 100%);
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
     }
-    .slide-tag { font-size: 0.85rem; font-style: italic; color: #ffd1e8; font-weight: 600; }
-    .slide-title { font-size: 1.35rem; font-weight: 800; line-height: 1.12; max-width: 68%; }
+    .slide-tag { font-size: 0.78rem; letter-spacing: 0.4px; color: #ffd1e8; font-weight: 700; text-transform: uppercase; }
+    .slide-title { font-size: 1.24rem; font-weight: 800; line-height: 1.18; max-width: 72%; }
     .slide-offer {
       display: inline-block;
       width: fit-content;
       background: var(--pink);
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .slide-btn {
@@ -326,46 +328,50 @@
       color: #16041b;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       margin-top: 2px;
     }
     .dots {
       position: absolute;
-      bottom: 10px;
+      bottom: 9px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
     }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
-    .dot.active { background: var(--pink); width: 14px; border-radius: 999px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); transition: width 0.25s ease; }
+    .dot.active { background: var(--pink); width: 16px; border-radius: 999px; }
 
-    /* ========== SQUARE STORE CARDS ========== */
+    /* ========== SQUARE STORE / DEAL CARDS (CLEAN & EVEN) ========== */
     .store-square-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 18px;
     }
+    @media (min-width: 720px) {
+      .store-square-row { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+    }
     .store-sq-card {
-      background: var(--glass);
+      background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,105,180,0.06));
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       text-decoration: none;
       color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px;
-      gap: 6px;
+      padding: 9px;
+      gap: 7px;
       backdrop-filter: blur(14px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
     }
     .store-sq-img {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 13px;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.08);
       display: flex;
@@ -373,7 +379,7 @@
       justify-content: center;
     }
     .store-sq-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .store-sq-name { font-size: 0.78rem; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .store-sq-name { font-size: 0.8rem; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
     .store-sq-btn {
       width: 100%;
       text-align: center;
@@ -381,7 +387,7 @@
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 5px 6px;
+      padding: 6px 8px;
       border-radius: 999px;
     }
 
@@ -937,7 +943,7 @@
       <div class="dots" id="storeDots"></div>
     </div>
 
-    <!-- 2. चौकोर स्टोर बॉक्स (Flipkart, Myntra, Amazon...) -->
+    <!-- 2. चौकोर स्टोर बॉक्स (Flipkart, Myntra, Meesho...) -->
     <div class="store-square-row" id="storeCardsWrap" style="display:none;"></div>
 
     <!-- 3. सभी कैटेगरी (Explore Categories) -->
@@ -1173,8 +1179,8 @@
     const JSON_URL = 'https://raw.githubusercontent.com/sunnisk807325-ship-it/skcinebuzz/main/store.json?t=' + Date.now();
     const FALLBACK_IMG = 'https://via.placeholder.com/400x500/2b102f/ffb3d9?text=Litlyfy';
 
-    // अपनी लाइव वेबसाइट का असली HTTPS URL यहाँ रखें (ताकि APK से शेयर करने पर भी लिंक ब्राउज़र/Chrome में खुले)
-    const PUBLIC_SITE_URL = 'https://sunnisk807325-ship-it.github.io/skcinebuzz/';
+    // आपकी लाइव वेबसाइट का सही HTTPS URL
+    const PUBLIC_SITE_URL = 'https://sunnisk807325-ship-it.github.io/Litlify/';
     const APP_DOWNLOAD_URL = 'https://www.appcreator24.com/app4276275-xqef80';
 
     const SHARE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>`;
@@ -1234,11 +1240,8 @@
 
     /* ========== PUBLIC SHARE LINK HELPER (OPENS IN CHROME/BROWSER) ========== */
     function getShareUrl(productId) {
-      const base = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && !isAppWebView()
-        ? `${window.location.origin}${window.location.pathname}`
-        : PUBLIC_SITE_URL;
-      const sep = base.includes('?') ? '&' : '?';
-      return `${base}${sep}id=${encodeURIComponent(productId)}`;
+      const sep = PUBLIC_SITE_URL.includes('?') ? '&' : '?';
+      return `${PUBLIC_SITE_URL}${sep}id=${encodeURIComponent(productId)}`;
     }
 
     async function shareProductById(productId) {
@@ -1247,7 +1250,6 @@
       const shareUrl = getShareUrl(p.id);
       const shareText = `${p.title} - ${p.price} on Litlyfy`;
 
-      // 1. पहले मोबाइल का नेटिव शेयर मेनू (WhatsApp, FB, आदि) आज़माएँ
       if (navigator.share) {
         try {
           await navigator.share({ title: p.title, text: shareText, url: shareUrl });
@@ -1257,7 +1259,6 @@
         }
       }
 
-      // 2. फिर मॉडर्न Clipboard API से कॉपी करें
       if (navigator.clipboard && window.isSecureContext) {
         try {
           await navigator.clipboard.writeText(shareUrl);
@@ -1266,7 +1267,6 @@
         } catch (e) {}
       }
 
-      // 3. आख़िरी और सबसे भरोसेमंद फ़ॉलबैक (WebView / HTTP के लिए)
       try {
         const ta = document.createElement('textarea');
         ta.value = shareUrl;
@@ -1343,7 +1343,6 @@
       return 'HOT';
     }
 
-    /* ========== SMART FUZZY SEARCH HELPERS ========== */
     function normalizeText(str) {
       return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     }
@@ -1428,6 +1427,15 @@
       `).join('');
     }
 
+    function checkSharedIdOpen() {
+      const params = new URLSearchParams(window.location.search);
+      const sharedId = params.get('id');
+      if (sharedId && !currentProduct) {
+        const found = allProducts.find(x => String(x.id) === String(sharedId));
+        if (found) openProduct(found.id, false);
+      }
+    }
+
     function applyData(data) {
       allProducts = Array.isArray(data) ? data : (data.products || []);
       if (!Array.isArray(data)) {
@@ -1442,6 +1450,7 @@
       document.getElementById('loader').style.display = 'none';
       buildCategories();
       renderProducts();
+      checkSharedIdOpen();
     }
 
     async function loadData() {
@@ -1456,13 +1465,6 @@
         const data = await res.json();
         localStorage.setItem('litlyfy_cache', JSON.stringify(data));
         applyData(data);
-
-        const params = new URLSearchParams(window.location.search);
-        const sharedId = params.get('id');
-        if (sharedId) {
-          const found = allProducts.find(x => String(x.id) === String(sharedId));
-          if (found) openProduct(found.id, false);
-        }
       } catch (e) {
         if (!cached) {
           document.getElementById('loader').innerHTML =
@@ -1587,7 +1589,6 @@
         : '<p style="color:#cbb7ce; grid-column:1/-1; text-align:center; padding:20px;">Is category me abhi koi product nahi hai.</p>';
     }
 
-    /* ========== DEDICATED SEARCH SCREEN FUNCTIONS ========== */
     function openSearchScreen(pushState = true) {
       if (pushState) history.pushState({ view: 'search' }, '', window.location.pathname);
       hideAllViews();
@@ -1721,7 +1722,6 @@
       document.querySelectorAll('#dThumbCol img').forEach((el, i) => el.classList.toggle('active', i === currentImgIdx));
     }
 
-    // ========== IMAGE ZOOM VIEWER ==========
     function openImageZoom() {
       const src = document.getElementById('dMainImg').src;
       if (!src) return;
@@ -1767,6 +1767,7 @@
     }
 
     function goHome(pushState = false) {
+      currentProduct = null;
       hideAllViews();
       document.getElementById('mainHeader').style.display = 'block';
       document.getElementById('homeView').style.display = 'block';
@@ -1789,7 +1790,6 @@
       loadProfile();
     }
 
-    /* ========== FULLSCREEN CART & WISHLIST ========== */
     function openCartScreen(pushState = true) {
       if (pushState) history.pushState({ view: 'cart' }, '', window.location.pathname);
       hideAllViews();
@@ -1910,3 +1910,4 @@
   </script>
 </body>
 </html>
+
