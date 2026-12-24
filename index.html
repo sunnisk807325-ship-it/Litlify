@@ -452,6 +452,27 @@
       justify-content: center;
     }
     .wish-btn.active { color: var(--pink); }
+    .card-share-btn, .share-btn {
+      position: absolute;
+      top: 44px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 5, 18, 0.65);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-share-btn svg, .share-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: #ffffff;
+      display: block;
+    }
     .off-badge {
       position: absolute;
       bottom: 8px;
@@ -507,22 +528,6 @@
       touch-action: pan-y;
     }
     .main-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
-    .share-btn {
-      position: absolute;
-      top: 46px;
-      right: 8px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 5, 18, 0.65);
-      color: #fff;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
     .img-counter {
       position: absolute;
       bottom: 10px;
@@ -725,6 +730,81 @@
       z-index: 310;
     }
 
+    /* ========== FIRST-TIME APP DOWNLOAD POPUP (WEBSITE ONLY) ========== */
+    .app-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 2, 12, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .app-popup-overlay.open { display: flex; }
+    .app-popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(145deg, #2d0a34, #140418);
+      border: 1px solid rgba(255, 105, 180, 0.45);
+      border-radius: 22px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .app-popup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-popup-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      margin: 0 auto 12px;
+      overflow: hidden;
+      border: 2px solid var(--pink);
+      box-shadow: 0 4px 18px rgba(255, 46, 136, 0.45);
+    }
+    .app-popup-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .app-popup-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    .app-popup-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-bottom: 18px; }
+    .app-download-btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: linear-gradient(90deg, #ff2e88, #ff5aa3);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(255, 46, 136, 0.45);
+      margin-bottom: 10px;
+    }
+    .app-later-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
     /* ========== PROFILE VIEW ========== */
     #profileView { display: none; max-width: 540px; margin: auto; padding: 20px 14px 92px; }
     .profile-card { background: var(--glass); border: 1px solid var(--border); border-radius: 22px; padding: 22px 18px; text-align: center; backdrop-filter: blur(16px); }
@@ -886,7 +966,7 @@
     <div class="grid-2" id="productGrid"></div>
   </main>
 
-  <!-- ========== DEDICATED FULL-SCREEN SEARCH PAGE (शुरू में खाली रहेगा) ========== -->
+  <!-- ========== DEDICATED FULL-SCREEN SEARCH PAGE ========== -->
   <section id="searchView">
     <div class="search-page-header">
       <button class="icon-btn" onclick="history.back()" title="Back">←</button>
@@ -911,7 +991,6 @@
       <span class="q-tag" onclick="applyQuickSearch('Earbuds')">🎧 Earbuds</span>
     </div>
 
-    <!-- रिजल्ट्स तभी दिखेंगे जब यूजर Enter दबाएगा, Search बटन दबाएगा, या किसी टैग पर क्लिक करेगा -->
     <div id="searchResultsSection" style="display:none;">
       <div class="sec-head" style="margin-top:4px;">
         <h2 id="searchResultTitle">Results</h2>
@@ -928,7 +1007,11 @@
         <div class="main-img-box" id="mainImgSwipe">
           <img id="dMainImg" src="" alt="" decoding="async" onclick="openImageZoom()" style="cursor:zoom-in;" />
           <button class="wish-btn" id="dWishBtn" onclick="event.stopPropagation(); toggleWishlistCurrent()">♡</button>
-          <button class="share-btn" onclick="event.stopPropagation(); shareCurrentProduct()" title="Share">⤴</button>
+          <button class="share-btn" onclick="event.stopPropagation(); shareCurrentProduct()" title="Share">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/>
+            </svg>
+          </button>
           <span class="img-counter" id="dImgCounter">1/1</span>
         </div>
         <div class="thumb-col" id="dThumbCol"></div>
@@ -1020,6 +1103,22 @@
     </div>
   </div>
 
+  <!-- ========== FIRST-TIME APP DOWNLOAD POPUP (WEBSITE ONLY) ========== -->
+  <div class="app-popup-overlay" id="appPopup" onclick="closeAppPopup()">
+    <div class="app-popup-card" onclick="event.stopPropagation()">
+      <button class="app-popup-close" onclick="closeAppPopup()" title="Close">✕</button>
+      <div class="app-popup-logo">
+        <img src="https://i.ibb.co/chVBL4gf/1000122148.png" alt="Litlyfy App" />
+      </div>
+      <h3>Download Litlyfy App</h3>
+      <p>पाएँ तेज़ शॉपिंग अनुभव, रोज़ाना वायरल डील्स और सीधे ऐप से ऑफ़र्स।</p>
+      <a href="https://www.appcreator24.com/app4276275-xqef80" target="_blank" rel="noopener noreferrer" class="app-download-btn" onclick="closeAppPopup()">
+        ⬇ Download App
+      </a>
+      <button class="app-later-btn" onclick="closeAppPopup()">Not now</button>
+    </div>
+  </div>
+
   <!-- ========== PROFILE SCREEN ========== -->
   <section id="profileView">
     <div class="profile-card">
@@ -1074,6 +1173,12 @@
     const JSON_URL = 'https://raw.githubusercontent.com/sunnisk807325-ship-it/skcinebuzz/main/store.json?t=' + Date.now();
     const FALLBACK_IMG = 'https://via.placeholder.com/400x500/2b102f/ffb3d9?text=Litlyfy';
 
+    // अपनी लाइव वेबसाइट का असली HTTPS URL यहाँ रखें (ताकि APK से शेयर करने पर भी लिंक ब्राउज़र/Chrome में खुले)
+    const PUBLIC_SITE_URL = 'https://sunnisk807325-ship-it.github.io/skcinebuzz/';
+    const APP_DOWNLOAD_URL = 'https://www.appcreator24.com/app4276275-xqef80';
+
+    const SHARE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>`;
+
     const DEFAULT_CATEGORIES = [
       { name: 'T-Shirts', icon: '👕' },
       { name: 'Shirts', icon: '👔' },
@@ -1103,6 +1208,87 @@
 
     let cartList = JSON.parse(localStorage.getItem('litlyfy_cart') || '[]');
     let wishList = JSON.parse(localStorage.getItem('litlyfy_wish') || '[]');
+
+    /* ========== APK / WEBVIEW DETECTION & FIRST-TIME POPUP ========== */
+    function isAppWebView() {
+      const ua = navigator.userAgent || '';
+      const isAndroidWebView = /; wv\)/i.test(ua) || (/\bVersion\/[\d.]+.*Chrome\/[\d.]+ Mobile/i.test(ua) && !/Chrome\/[\d.]+ Mobile Safari/i.test(ua));
+      const isLocalFile = window.location.protocol === 'file:' || window.location.protocol === 'content:';
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isAppCreator = /appcreator/i.test(ua) || /LitlyfyApp/i.test(ua);
+      return isAndroidWebView || isLocalFile || isStandalone || isAppCreator;
+    }
+
+    function maybeShowAppPopup() {
+      if (isAppWebView()) return;
+      if (localStorage.getItem('litlyfy_app_popup_seen') === '1') return;
+      setTimeout(() => {
+        document.getElementById('appPopup').classList.add('open');
+      }, 900);
+    }
+
+    function closeAppPopup() {
+      document.getElementById('appPopup').classList.remove('open');
+      localStorage.setItem('litlyfy_app_popup_seen', '1');
+    }
+
+    /* ========== PUBLIC SHARE LINK HELPER (OPENS IN CHROME/BROWSER) ========== */
+    function getShareUrl(productId) {
+      const base = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && !isAppWebView()
+        ? `${window.location.origin}${window.location.pathname}`
+        : PUBLIC_SITE_URL;
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}id=${encodeURIComponent(productId)}`;
+    }
+
+    async function shareProductById(productId) {
+      const p = allProducts.find(x => String(x.id) === String(productId));
+      if (!p) return;
+      const shareUrl = getShareUrl(p.id);
+      const shareText = `${p.title} - ${p.price} on Litlyfy`;
+
+      // 1. पहले मोबाइल का नेटिव शेयर मेनू (WhatsApp, FB, आदि) आज़माएँ
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: p.title, text: shareText, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // 2. फिर मॉडर्न Clipboard API से कॉपी करें
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('लिंक कॉपी हो गया!');
+          return;
+        } catch (e) {}
+      }
+
+      // 3. आख़िरी और सबसे भरोसेमंद फ़ॉलबैक (WebView / HTTP के लिए)
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        ta.setAttribute('readonly', '');
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        if (ok) {
+          showToast('लिंक कॉपी हो गया!');
+        } else {
+          window.prompt('नीचे से लिंक कॉपी करें:', shareUrl);
+        }
+      } catch (err) {
+        window.prompt('नीचे से लिंक कॉपी करें:', shareUrl);
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1377,6 +1563,7 @@
           <div class="card-img-wrap" onclick="openProduct(${p.id})">
             <img src="${p.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.title}" loading="lazy" decoding="async" />
             <button class="wish-btn ${isWished ? 'active' : ''}" onclick="event.stopPropagation(); toggleWish(${p.id}, this)">${isWished ? '♥' : '♡'}</button>
+            <button class="card-share-btn" onclick="event.stopPropagation(); shareProductById(${p.id})" title="Share">${SHARE_SVG}</button>
             <span class="off-badge">${off}</span>
           </div>
           <div class="card-body">
@@ -1400,7 +1587,7 @@
         : '<p style="color:#cbb7ce; grid-column:1/-1; text-align:center; padding:20px;">Is category me abhi koi product nahi hai.</p>';
     }
 
-    /* ========== DEDICATED SEARCH SCREEN FUNCTIONS (शुरू में खाली रहेगा) ========== */
+    /* ========== DEDICATED SEARCH SCREEN FUNCTIONS ========== */
     function openSearchScreen(pushState = true) {
       if (pushState) history.pushState({ view: 'search' }, '', window.location.pathname);
       hideAllViews();
@@ -1576,11 +1763,7 @@
 
     async function shareCurrentProduct() {
       if (!currentProduct) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}?id=${currentProduct.id}`;
-      try {
-        if (navigator.share) await navigator.share({ title: currentProduct.title, url: shareUrl });
-        else { await navigator.clipboard.writeText(shareUrl); showToast('Product link copied!'); }
-      } catch (e) { showToast('Link copy nahi hua'); }
+      await shareProductById(currentProduct.id);
     }
 
     function goHome(pushState = false) {
@@ -1706,7 +1889,6 @@
       else goHome(false);
     });
 
-    // टाइप करते ही केवल clear (✕) बटन दिखाएं, लिस्ट Enter दबाने या Search बटन/टैग पर क्लिक करने पर ही खुलेगी
     document.getElementById('searchInput').addEventListener('input', e => {
       const val = e.target.value;
       document.getElementById('searchClearBtn').style.display = val.length > 0 ? 'flex' : 'none';
@@ -1724,6 +1906,7 @@
     });
 
     loadData();
+    maybeShowAppPopup();
   </script>
 </body>
 </html>
